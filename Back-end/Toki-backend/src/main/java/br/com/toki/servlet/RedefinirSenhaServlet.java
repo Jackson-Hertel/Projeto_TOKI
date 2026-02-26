@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Map;
 
-@WebServlet("/toki/usuario/redefinirSenha")
+@WebServlet("/usuario/redefinirSenha")
 public class RedefinirSenhaServlet extends HttpServlet {
 
     private final UsuarioService usuarioService = new UsuarioService();
@@ -25,6 +25,7 @@ public class RedefinirSenhaServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        System.out.println("chegouuuuuuuuuuu");
         setCors(resp);
         resp.setContentType("application/json;charset=UTF-8");
         PrintWriter out = resp.getWriter();
@@ -54,7 +55,7 @@ public class RedefinirSenhaServlet extends HttpServlet {
 
         if (email.isBlank() || codigo.isBlank() || senha.isBlank()) {
             resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-            out.print("{\"erro\":\"Todos os campos são obrigatórios\"}");
+            out.print("{\"erro\":\"Todos os campos são obrigatórios, porque sim\"}");
             return;
         }
 

@@ -268,9 +268,13 @@ public class UsuarioDAO {
 
             ps.executeUpdate();
 
+            int linhas = ps.executeUpdate();
+            System.out.println("Linhas afetadas ao salvar código: " + linhas);
+
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
     }
 
     public boolean validarCodigo(String email, String codigo) {
